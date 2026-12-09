@@ -1,0 +1,67 @@
+# Amal — toute la plateforme se lance avec : docker compose up --build -d
+# Nginx (HTTPS, proxy inverse) -> frontend React (SPA) et API Flask (Gunicorn) -> MySQL
+# Les secrets sont dans .env (copie de .env.example, jamais commitée).
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_started
+      api:
+        condition: service_healthy
+    ports:
+      # Le port 80 de Windows est souvent pris par Apache (WAMP) : HTTP arrive sur 8080 et redirige vers HTTPS
+      - "${AMAL_PORT_HTTP:-8080}:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AMAL_DERRIERE_PROXY: "1"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose:
+      - "8000"
+    volumes:
+      # Modèles .joblib et métriques .json : déposés ici sur le serveur, jamais envoyés par le site
+      - ./api/modeles:/app/modeles:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    env_file: .env
+    # Pas de port ouvert sur Windows : seule l'API parle à MySQL.
+    # Pour l'inspecter depuis Windows, décommenter (3306 et 3307 sont déjà pris par WAMP) :
+    # ports:
+    #   - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  mysql_data:

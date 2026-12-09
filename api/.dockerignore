@@ -1,0 +1,11 @@
+# Rien de local ni de secret dans l'image
+.env
+.venv
+__pycache__
+*.pyc
+*.db
+.pytest_cache
+courriels_dev
+tests
+modeles
+requirements-dev.txt

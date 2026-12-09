@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Charte graphique Amal — tirée du logo
+   Bleu nuit du ruban · prune du « al » · fond crème · touches blanches
+   Titres : DM Serif Display (avec italique prune en accent) · Texte : Manrope
+   ========================================================================== */
+:root {
+  --creme: #F6F1E6;
+  --creme-2: #EFE6D3;
+  --sable: #E3D7BF;
+  --blanc: #FFFCF6;
+  --nuit: #1C2B4A;
+  --nuit-2: #2B3D63;
+  --nuit-3: #0F1A30;
+  --prune: #7B4A6E;
+  --prune-2: #95608A;
+  --rose: #EBD5DF;
+  --gris: #5D6478;
+  --gris-2: #8A8FA0;
+  --vert: #2F7D62;
+  --vert-doux: #DCEDE4;
+  --rouge: #B23A52;
+  --rouge-doux: #F4DDE2;
+
+  --titre: "DM Serif Display", "Georgia", "Times New Roman", serif;
+  --texte: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --rayon: 18px;
+  --rayon-s: 12px;
+  --ombre: 0 1px 2px rgba(28, 43, 74, .06), 0 12px 32px rgba(28, 43, 74, .08);
+  --ombre-forte: 0 24px 60px rgba(28, 43, 74, .18);
+  --largeur: 1200px;
+  --gouttiere: max(20px, 5vw);
+  --doux: cubic-bezier(.22, .8, .24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--nuit);
+  font: 16.5px/1.65 var(--texte);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--rose); color: var(--nuit); }
+:focus-visible { outline: 2.5px solid var(--prune); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+h3 { font-size: 1.4rem; }
+h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
+p { margin: 0; }
+.lead { font-size: 1.15rem; color: var(--gris); max-width: 62ch; }
+.surtitre { display: inline-flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; color: var(--prune); }
+.surtitre::before { content: ""; width: 26px; height: 2px; background: currentColor; border-radius: 2px; }
+
+/* Mise en page */
+.conteneur { width: 100%; max-width: var(--largeur); margin: 0 auto; padding-inline: var(--gouttiere); }
+.bande { padding-block: clamp(64px, 9vw, 120px); }
+.bande-serree { padding-block: clamp(44px, 6vw, 72px); }
+.bande-nuit { background: var(--nuit); color: var(--creme); }
+.bande-nuit .lead { color: #C9CEDB; }
+.bande-creme-2 { background: var(--creme-2); }
+.tete-section { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
+.centre { text-align: center; margin-inline: auto; justify-items: center; }
+.grille { display: grid; gap: 20px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Boutons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 .98rem/1 var(--texte); text-decoration: none; cursor: pointer;
+  transition: transform .25s var(--doux), background .25s, color .25s, box-shadow .25s, border-color .25s;
+}
+.btn svg { width: 18px; height: 18px; transition: transform .25s var(--doux); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: scale(.97); }
+.btn-plein { background: var(--nuit); color: var(--creme); box-shadow: 0 8px 22px rgba(28, 43, 74, .22); }
+.btn-plein:hover { background: var(--nuit-2); box-shadow: 0 12px 28px rgba(28, 43, 74, .28); }
+.btn-prune { background: var(--prune); color: var(--blanc); box-shadow: 0 8px 22px rgba(123, 74, 110, .28); }
+.btn-prune:hover { background: var(--prune-2); }
+.btn-contour { border-color: rgba(28, 43, 74, .25); color: var(--nuit); background: transparent; }
+.btn-contour:hover { border-color: var(--nuit); background: rgba(28, 43, 74, .04); }
+.btn-clair { background: var(--creme); color: var(--nuit); }
+.btn-clair:hover { background: var(--blanc); }
+.btn-petit { min-height: 40px; padding: 0 18px; font-size: .92rem; }
+
+/* Cartes */
+.carte {
+  background: var(--blanc); border: 1px solid var(--sable); border-radius: var(--rayon);
+  padding: clamp(22px, 3vw, 32px); display: grid; gap: 12px; align-content: start;
+  transition: transform .35s var(--doux), box-shadow .35s var(--doux), border-color .35s;
+}
+.carte-vivante:hover { transform: translateY(-6px); box-shadow: var(--ombre); border-color: transparent; }
+.carte p { color: var(--gris); }
+.icone-ronde { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--rose); color: var(--prune); }
+.icone-ronde svg { width: 26px; height: 26px; }
+
+.pastille { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+.pastille::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-benin { background: var(--vert-doux); color: var(--vert); }
+.p-malin { background: var(--rouge-doux); color: var(--rouge); }
+.p-prune { background: var(--rose); color: var(--prune); }
+
+.note-exemple { font-size: .8rem; color: var(--gris-2); }
+
+/* Formulaires */
+.champ { display: grid; gap: 7px; }
+.champ label { font-weight: 600; font-size: .92rem; }
+.champ input, .champ textarea, .champ select {
+  font: inherit; font-size: 16px; color: var(--nuit); background: var(--blanc);
+  border: 1.5px solid var(--sable); border-radius: var(--rayon-s); padding: 13px 15px; width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+.champ input:focus, .champ textarea:focus, .champ select:focus { outline: none; border-color: var(--prune); box-shadow: 0 0 0 4px rgba(123, 74, 110, .14); }
+.champ .erreur { color: var(--rouge); font-size: .85rem; }
+.champ.invalide input, .champ.invalide textarea { border-color: var(--rouge); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

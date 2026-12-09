@@ -1,0 +1,23 @@
+flask==3.1.0
+gunicorn==23.0.0
+flask-sqlalchemy==3.1.1
+flask-jwt-extended==4.7.1
+pymysql==1.1.1
+cryptography==44.0.0
+
+# Prédiction et explication (même version de scikit-learn que le notebook,
+# sinon le fichier modele_amal.joblib ne se recharge pas)
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.5.5
+joblib==1.4.2
+shap==0.46.0
+scipy==1.18.1
+reportlab==4.2.5
+
+# Extraction des mesures : PDF (pdfplumber) et photos (OCR, nécessite le logiciel Tesseract)
+pdfplumber==0.11.4
+pytesseract==0.3.13
+pillow==13.0.0
+# Si le modèle retenu dans le notebook est XGBoost, LightGBM ou CatBoost,
+# ajouter aussi la bibliothèque correspondante ici.

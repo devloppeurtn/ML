@@ -1,0 +1,11 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+*.joblib binary
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf

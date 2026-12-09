@@ -1,0 +1,13 @@
+.env
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+nginx/certs/*.pem
+nginx/certs/*.key
+api/modeles/*.joblib
+api/.venv/
+api/*.db
+.pytest_cache/
+
+api/courriels_dev/
