@@ -19,6 +19,7 @@ from notifications import notifications
 from patiente import patiente
 from admin_hopital import admin_hopital
 from admin_ml import admin_ml
+from notebook_site import notebook_site
 from boite_de_test import boite_de_test
 
 
@@ -43,6 +44,7 @@ def create_app(config=Config):
     app.register_blueprint(patiente)
     app.register_blueprint(admin_hopital)
     app.register_blueprint(admin_ml)
+    app.register_blueprint(notebook_site)
     app.register_blueprint(boite_de_test)
     app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 

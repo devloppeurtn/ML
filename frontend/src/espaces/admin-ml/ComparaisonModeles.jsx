@@ -37,7 +37,7 @@ export default function ComparaisonModeles() {
         <div className="barres-modeles">
           {lignes.map((l, i) => (
             <div key={l.modele} className={`barre-modele ${l.modele === m.modele ? "retenu" : ""}`}>
-              <span className="nom">{l.modele}{l.modele === m.modele && <em> · retenu</em>}<small>{l.membre}</small></span>
+              <span className="nom">{l.modele}{l.modele === m.modele && <em> · retenu</em>}</span>
               {[["rappel", "var(--prune)"], ["auc", "var(--nuit-2)"]].map(([c, couleur]) => (
                 <span key={c} className="piste" title={`${c === "auc" ? "AUC" : "Rappel"} : ${p100(l[c])}`}>
                   <motion.i style={{ background: couleur }} initial={{ width: 0 }} animate={{ width: `${Math.max(((l[c] ?? 0) - bas) / (1 - bas), 0) * 100}%` }} transition={{ delay: 0.1 + i * 0.05, duration: 0.7 }} />
@@ -67,7 +67,7 @@ export default function ComparaisonModeles() {
             <tbody>
               {lignes.map((l) => (
                 <tr key={l.modele} className={l.modele === m.modele ? "ligne-retenue" : ""}>
-                  <td><strong>{l.modele}</strong><br /><small className="texte-doux">{l.membre}</small></td>
+                  <td><strong>{l.modele}</strong></td>
                   {COLONNES.map(([c]) => (
                     <td key={c} className={`num ${l[c] != null && l[c] === meilleurs[c] ? "meilleur" : ""}`}>
                       {l[c] == null ? "—" : ENTIERS.has(c) ? l[c] : p100(l[c])}

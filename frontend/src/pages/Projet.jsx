@@ -8,22 +8,14 @@ const MESURES = ["Rayon", "Texture", "Périmètre", "Surface", "Régularité", "
 
 /* Les étapes suivent les parties du notebook du projet. */
 const DEMARCHE = [
-  ["Données et exploration", "Membre 1", "Chargement du jeu WDBC, exploration des 30 mesures et de l’équilibre entre cas bénins et malins."],
-  ["Reproduction de l’article", "Membre 1", "Réseau de neurones à 15 neurones choisi par la méthode Taguchi, 30 essais et validation croisée à 10 plis."],
-  ["Protocole commun", "Toute l’équipe", "Même découpage stratifié, même validation croisée et mêmes métriques pour comparer les modèles équitablement."],
-  ["Modèles linéaires et distances", "Membre 2", "Régression logistique, SVM et plus proches voisins (KNN)."],
-  ["Modèles à base d’arbres", "Membre 3", "Arbre de décision, Random Forest et Extra Trees."],
-  ["Boosting", "Membre 4", "XGBoost, LightGBM et CatBoost."],
-  ["Réseaux de neurones", "Membre 5", "Réseau de neurones optimisé et autoencodeur qui repère les tumeurs malignes comme des anomalies."],
-  ["Comparaison finale", "Toute l’équipe", "Choix du modèle sur la validation croisée, seuil réglé pour repérer au moins 98 % des cancers, intervalle de confiance et export pour l’application."],
-];
-
-const EQUIPE = [
-  ["1", "Membre 1", "Données, exploration et reproduction de l’article"],
-  ["2", "Membre 2", "Modèles linéaires et à distance"],
-  ["3", "Membre 3", "Modèles à base d’arbres"],
-  ["4", "Membre 4", "Modèles de boosting"],
-  ["5", "Membre 5", "Réseaux de neurones et autoencodeur"],
+  ["Données et exploration", "Chargement du jeu WDBC, exploration des 30 mesures et de l’équilibre entre cas bénins et malins."],
+  ["Reproduction de l’article", "Réseau de neurones à 15 neurones choisi par la méthode Taguchi, 30 essais et validation croisée à 10 plis."],
+  ["Protocole commun", "Même découpage stratifié, même validation croisée et mêmes métriques pour comparer les modèles équitablement."],
+  ["Modèles linéaires et distances", "Régression logistique, SVM et plus proches voisins (KNN)."],
+  ["Modèles à base d’arbres", "Arbre de décision, Random Forest et Extra Trees."],
+  ["Boosting", "XGBoost, LightGBM et CatBoost."],
+  ["Réseaux de neurones", "Réseau de neurones optimisé et autoencodeur qui repère les tumeurs malignes comme des anomalies."],
+  ["Comparaison finale", "Choix du modèle sur la validation croisée, seuil réglé pour repérer au moins 98 % des cancers, intervalle de confiance et export pour l’application."],
 ];
 
 export default function Projet() {
@@ -125,9 +117,9 @@ export default function Projet() {
             <p className="lead">Le travail suit les parties du notebook de l’équipe, de l’exploration des données jusqu’au modèle exporté pour Amal.</p>
           </Apparition>
           <div className="frise">
-            {DEMARCHE.map(([titre, qui, texte], i) => (
+            {DEMARCHE.map(([titre, texte], i) => (
               <Apparition key={titre} className="frise-etape" delai={i * 0.04} y={16}>
-                <span className="frise-tag">{qui}</span>
+                <span className="frise-tag">Étape {i + 1}</span>
                 <h3>{titre}</h3>
                 <p>{texte}</p>
               </Apparition>
@@ -151,25 +143,6 @@ export default function Projet() {
             <blockquote>Artificial neural network with Taguchi method for robust classification model to improve classification accuracy of breast cancer</blockquote>
             <cite>Rahman et al. (2021), PeerJ Computer Science 7:e344. L’article rapporte 98,8 % d’accuracy sur son jeu de test.</cite>
           </Apparition>
-        </div>
-      </section>
-
-      {/* Équipe */}
-      <section className="bande-serree">
-        <div className="conteneur">
-          <Apparition className="tete-section">
-            <span className="surtitre">L’équipe</span>
-            <h2>Cinq membres, <em>un même protocole</em></h2>
-          </Apparition>
-          <Cascade className="grille g3 equipe">
-            {EQUIPE.map(([n, nom, role]) => (
-              <motion.article key={n} variants={elementCascade} className="carte carte-vivante">
-                <span className="membre-avatar">{n}</span>
-                <h3>{nom}</h3>
-                <p>{role}</p>
-              </motion.article>
-            ))}
-          </Cascade>
         </div>
       </section>
 

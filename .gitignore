@@ -11,3 +11,5 @@ api/*.db
 .pytest_cache/
 
 api/courriels_dev/
+api/modeles/**/*.joblib
+api/modeles/**/*.keras
